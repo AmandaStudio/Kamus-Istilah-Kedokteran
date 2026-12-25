@@ -32,14 +32,19 @@ jobs:
           npx cap init "Kamus Kedokteran" "com.amandastudio.kamuskedokteran" --web-dir www
           npx cap add android
 
-      - name: Configure Google Maven Mirror & Permissions
+      - name: Generate Android App Icons
         run: |
-          # Tambahkan mirror Maven untuk mencegah error 429 saat unduh dependensi Gradle
-          sed -i 's/google()/maven { url "https:\/\/https://aliyun.com\/repository\/google" }\n        google()/g' android/build.gradle
-          sed -i 's/mavenCentral()/maven { url "https:\/\/https://aliyun.com\/repository\/central" }\n        mavenCentral()/g' android/build.gradle
-          
-          # Pastikan izin internet & TTS query tersedia di AndroidManifest.xml
-          sed -i 's/<uses-permission android:name="android.permission.INTERNET" \/>/<uses-permission android:name="android.permission.INTERNET" \/>\n    <queries>\n        <intent>\n            <action android:name="android.intent.action.TTS_SERVICE" \/>\n        <\/intent>\n    <\/queries>/g' android/app/src/main/AndroidManifest.xml
+          if [ -f "assets/icon.png" ]; then
+            npx capacitor-assets generate --android --iconBackgroundColor '#1A1A2E' --splashBackgroundColor '#1A1A2E'
+          else
+            echo "File assets/icon.png tidak ditemukan, menggunakan ikon default."
+          fi
+
+      - name: Configure Maven Mirror & TTS Permissions
+        run: |
+          sed -i 's|google()|maven { url "https://aliyun.com" }\n        google()|g' android/build.gradle
+          sed -i 's|mavenCentral()|maven { url "https://aliyun.com" }\n        mavenCentral()|g' android/build.gradle
+          sed -i 's|<uses-permission android:name="android.permission.INTERNET" />|<uses-permission android:name="android.permission.INTERNET" />\n    <queries>\n        <intent>\n            <action android:name="android.intent.action.TTS_SERVICE" />\n        </intent>\n    </queries>|g' android/app/src/main/AndroidManifest.xml
 
       - name: Sync Capacitor
         run: npx cap sync android
