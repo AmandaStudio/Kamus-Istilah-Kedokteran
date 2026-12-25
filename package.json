@@ -1,0 +1,16 @@
+{
+  "name": "kamus-istilah-kedokteran",
+  "version": "1.0.0",
+  "description": "Kamus Istilah Kedokteran - AmandaStudio Bekasi",
+  "main": "www/index.html",
+  "scripts": {
+    "build": "echo 'Static HTML ready'"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}
